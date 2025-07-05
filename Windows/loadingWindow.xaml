@@ -1,0 +1,118 @@
+﻿<Window x:Class="Quark.Windows.loadingWindow"
+        Icon="/Assets/Logos/quarkLogoRed.ico"
+        xmlns:svg="http://sharpvectors.codeplex.com/svgc/"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Quark.Windows"
+        mc:Ignorable="d"
+        Title="Quark"
+        Loaded="wLoaded"
+        MouseLeftButtonDown="wMouseLeftBtnDown"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowState="Normal"
+        WindowStyle="None"
+        Height="360"
+        Width="640">
+    <Grid
+        Background="#1E1E1E">
+        
+        <!--#region Grid Definition-->
+        <Grid.RowDefinitions>
+            <RowDefinition Height="30"/>
+            <RowDefinition Height="330"/>
+        </Grid.RowDefinitions>
+        <!--#endregion-->
+        
+        <!--#region Top Bar-->
+        <Border 
+            Grid.Row="0">
+            <StackPanel 
+                Orientation="Horizontal" 
+                HorizontalAlignment="Right">
+                <Label 
+                    Content="Quark"
+                    Foreground="#F0F0F0"
+                    FontSize="16"
+                    FontWeight="Bold"
+                    FontFamily="Oxygen"
+                    Margin="0,0,484,0"/>
+                <Button 
+                    Style="{DynamicResource btnTopBar}"   
+                    x:Name="btnMinimize"
+                    Click="btnMinimizeClicked">
+                    <svg:SvgViewbox 
+                        Source="/Assets/topBar/btnMinimize.svg" 
+                        Stretch="Uniform"
+                        Width="12"/>
+                </Button>
+                <Button 
+                    Style="{DynamicResource btnClose}"
+                    x:Name="btnClose"
+                    Click="btnCloseClicked">
+                    <svg:SvgViewbox
+                        Source="/Assets/topBar/btnClose.svg" 
+                        Stretch="Uniform"
+                        Width="12"
+                        Height="12"/>
+                </Button>
+            </StackPanel>
+        </Border>
+        <!--#endregion-->
+        
+        <!--#region Loading Side-->
+        <Border 
+            Grid.Row="1">
+            <StackPanel>
+                <svg:SvgViewbox 
+                    Source="/Assets/Logos/quarkLogo.svg"
+                    Stretch="Uniform"
+                    Width="120"
+                    Margin="0,40,0,0"/>
+                <Label 
+                    x:Name="lbInfo"
+                    Content="Loading"
+                    Foreground="#787878"
+                    FontSize="20"
+                    FontFamily="Oxygen"
+                    FontWeight="Bold"
+                    HorizontalAlignment="Center" 
+                    Margin="0,25,0,0"/>
+                <ProgressBar 
+                    Style="{DynamicResource progressBarLoading}"  
+                    x:Name="prgBarLoading"
+                    Minimum="0"
+                    Maximum="100"
+                    Margin="0,20,0,0"/>
+                <Label
+                    x:Name="lbUpgradeContent"
+                    FontFamily="Oxygen"
+                    FontSize="12"
+                    FontWeight="Bold"
+                    Foreground="#787878"
+                    Margin="53,0,50,0"/>
+                <StackPanel 
+                    x:Name="usersStackPanel"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Left"
+                    Margin="248,18,245,18">
+                    <Image 
+                        Source="/Assets/users/userSample.png"
+                        Width="24"
+                        Height="24"/>
+                    <Label 
+                        Content="Kaan Gökkaya"
+                        FontFamily="Oxygen"
+                        FontSize="16"
+                        FontWeight="Bold"
+                        Foreground="#F0F0F0"
+                        Margin="10,0,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <!--#endregion-->
+        
+    </Grid>
+</Window>
