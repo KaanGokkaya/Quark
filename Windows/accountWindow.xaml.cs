@@ -40,6 +40,26 @@ namespace Quark.Windows
             Topmost = false; // Set the window to not be always on top. This is done to allow the window to be moved and resized normally after it has been loaded.
         }
 
+        //TextBox Events
+
+        private void txtBoxEmailGotFocus(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void txtBoxEmailLostFocus(object sender, RoutedEventArgs e)
+        {
+
+        }
+
+        private void txtBoxPasswordGotFocus(object sender, RoutedEventArgs e)
+        {
+        }
+
+        private void txtBoxPasswordLostFocus(object sender, RoutedEventArgs e)
+        {
+        }
+
         //Help Events
 
         private void btnNeedHelpClicked(object sender, RoutedEventArgs e)

@@ -9,9 +9,18 @@
 
         <ResourceDictionary>
             <ResourceDictionary.MergedDictionaries>
+                
+                <!--Buttons-->
                 <ResourceDictionary Source="/Resources/Buttons/btnTopBar.xaml"/>
-                <ResourceDictionary Source="/Resources/ProgressBars/progressBarLoading.xaml"/>
                 <ResourceDictionary Source="/Resources/Buttons/btnLinkLabel.xaml"/>
+                <ResourceDictionary Source="/Resources/Buttons/btnAccPasswordCanSee.xaml"/>
+
+                <!--Progress Bars-->
+                <ResourceDictionary Source="/Resources/ProgressBars/progressBarLoading.xaml"/>
+                
+                <!--Text Boxes-->
+                <ResourceDictionary Source="/Resources/txtBoxes/txtBoxAccountInfo.xaml"/>
+
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
         

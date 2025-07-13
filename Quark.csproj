@@ -117,7 +117,6 @@
   <ItemGroup>
     <Folder Include="Assets\sideBar\" />
     <Folder Include="Pages\" />
-    <Folder Include="Resources\txtBoxes\" />
     <Folder Include="SQL\" />
     <Folder Include="User Controls\" />
   </ItemGroup>
@@ -134,6 +133,10 @@
     <Resource Include="Assets\topBar\btnMinimize.svg" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="Resources\Buttons\btnAccPasswordCanSee.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Resources\Buttons\btnLinkLabel.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -143,6 +146,10 @@
       <Generator>MSBuild:Compile</Generator>
     </Page>
     <Page Include="Resources\ProgressBars\progressBarLoading.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Resources\txtBoxes\txtBoxAccountInfo.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -156,8 +163,14 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Assets\Logos\logoGitHub.svg" />
-    <Content Include="Assets\Logos\logoGoogle.svg" />
+    <Resource Include="Assets\Account\passwordHidden.svg" />
+    <Resource Include="Assets\Account\passwordHiddenC.svg" />
+    <Resource Include="Assets\Account\passwordHiddenH.svg" />
+    <Resource Include="Assets\Account\passwordOpen.svg" />
+    <Resource Include="Assets\Account\passwordOpenC.svg" />
+    <Resource Include="Assets\Account\passwordOpenH.svg" />
+    <Resource Include="Assets\Logos\logoGitHub.svg" />
+    <Resource Include="Assets\Logos\logoGoogle.svg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
