@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -18,6 +19,8 @@ namespace Quark.Windows
     {
 
         private string txtDecor = "Quark"; // Text decoration for the window right side
+        private string urlNeedHelp = "https://github.com/KaanGokkaya"; // URL for the "You need help?" button
+        private string urlCreateAcc = "https://github.com/KaanGokkaya"; // URL for the "Create an Account" button
 
         public accountWindow()
         {
@@ -35,6 +38,18 @@ namespace Quark.Windows
         private void wLoaded(object sender, RoutedEventArgs e)
         {
             Topmost = false; // Set the window to not be always on top. This is done to allow the window to be moved and resized normally after it has been loaded.
+        }
+
+        //Help Events
+
+        private void btnNeedHelpClicked(object sender, RoutedEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo(urlNeedHelp) { UseShellExecute = true });    
+        }
+
+        private void btnCreateAccClicked(object sender, RoutedEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo(urlCreateAcc) { UseShellExecute = true });
         }
 
         //Top Bar Events

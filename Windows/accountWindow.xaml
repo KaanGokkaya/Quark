@@ -70,6 +70,97 @@
             Grid.Row="0">
             <Grid>
                 
+                <!--#region Grid Definition-->
+                
+                <!--Row-->
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="56"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="350"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="70"/>
+                </Grid.RowDefinitions>
+                
+                <!--#endregion-->
+                
+                <!--#region Logo Side-->
+                <Border
+                    MouseLeftButtonDown="topBarMouseLeftBtnDown">
+                    <StackPanel
+                        HorizontalAlignment="Left"
+                        Orientation="Horizontal"
+                        Grid.Row="0">
+                        <svg:SvgViewbox 
+                            Source="/Assets/Logos/quarkLogo.svg"
+                            Stretch="Uniform"
+                            Margin="12,0,0,0"
+                            Height="32"
+                            Width="32"/>
+                        <Label
+                            VerticalAlignment="Center"
+                            Foreground="#F0F0F0"
+                            FontFamily="Oxygen"
+                            FontWeight="Bold"
+                            Margin="5,0,0,0"  
+                            Content="Quark" 
+                            FontSize="24"/>
+                    </StackPanel>
+                </Border>
+                <!--#endregion-->
+                
+                <!--#region Log In Side-->
+                <!--#endregion-->
+                
+                <!--#region Help Side-->
+                <Border
+                    Grid.Row="4">
+                    <StackPanel
+                        VerticalAlignment="Top"
+                        Orientation="Vertical"
+                        Grid.Row="4">
+                        <StackPanel
+                            HorizontalAlignment="Left"
+                            Orientation="Horizontal">
+                            <StackPanel
+                                VerticalAlignment="Top"
+                                Orientation="Vertical"
+                                Margin="60,0,0,0">
+                                <Button
+                                    Style="{DynamicResource btnLinkLabel}"
+                                    Click="btnNeedHelpClicked"
+                                    Content="You need help?"
+                                    x:Name="btnNeedHelp"/>
+                                <Border
+                                    Background="#C8C8C8"
+                                    Height="1"/>
+                            </StackPanel>
+                            <StackPanel 
+                                VerticalAlignment="Top"
+                                Orientation="Vertical"
+                                Margin="138,0,60,0">
+                                <Button
+                                    Style="{DynamicResource btnLinkLabel}"
+                                    Click="btnCreateAccClicked"
+                                    Content="Create an Account"
+                                    x:Name="btnCreateAcc"/>
+                                <Border
+                                    Background="#C8C8C8"
+                                    Height="1"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <Label  
+                            FontFamily="Bookman Old Style"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Bottom"
+                            Foreground="#373737"
+                            FontStyle="Italic"
+                            Margin="00,15,0,0"
+                            Content="Quark"
+                            FontSize="16"/>
+                    </StackPanel>
+                </Border>
+                <!--#endregion-->
+                
             </Grid>
         </Border>
         <!--#endregion-->

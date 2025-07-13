@@ -134,6 +134,10 @@
     <Resource Include="Assets\topBar\btnMinimize.svg" />
   </ItemGroup>
   <ItemGroup>
+    <Page Include="Resources\Buttons\btnLinkLabel.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Resources\Buttons\btnTopBar.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -150,6 +154,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Assets\Logos\logoGitHub.svg" />
+    <Content Include="Assets\Logos\logoGoogle.svg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

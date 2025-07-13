@@ -27,6 +27,7 @@
     
     <!--#region Button Styles-->
     
+    <!--Top Bar-->
     <Style x:Key="btnTopBar" TargetType="{x:Type Button}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
         <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
@@ -54,6 +55,7 @@
         </Setter>
     </Style>
     
+    <!--Close-->
     <Style x:Key="btnClose" TargetType="{x:Type Button}">
         <Setter Property="FocusVisualStyle" Value="{StaticResource FocusVisual}"/>
         <Setter Property="Background" Value="{StaticResource Button.Static.Background}"/>
@@ -82,4 +84,5 @@
     </Style>
     
     <!--#endregion-->
+    
 </ResourceDictionary>

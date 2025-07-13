@@ -28,7 +28,9 @@ namespace Quark.Windows
         {
             InitializeComponent();
 
-            if(currentVersion == latestVersion) // Check if current version is equal to latest version
+            Topmost = true; // Set the window to be always on top for showing page when the app is open
+
+            if (currentVersion == latestVersion) // Check if current version is equal to latest version
             {
                 hasUpgrade = false; // No upgrade available
             }else if (currentVersion < latestVersion) // Check if current version is less than latest version
@@ -52,6 +54,8 @@ namespace Quark.Windows
         {
             percentgeComplete = 0; // Reset percentage complete on load
             prgBarLoading.Value = 0; // Reset progress bar value
+
+            Topmost = false; // Set the window to not always be on top for loading
 
             //Simulate loading process
 
