@@ -12,6 +12,7 @@
                 
                 <!--Buttons-->
                 <ResourceDictionary Source="/Resources/Buttons/btnTopBar.xaml"/>
+                <ResourceDictionary Source="/Resources/Buttons/btnCheckBox.xaml"/>
                 <ResourceDictionary Source="/Resources/Buttons/btnLinkLabel.xaml"/>
                 <ResourceDictionary Source="/Resources/Buttons/btnAccPasswordCanSee.xaml"/>
 

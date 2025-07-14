@@ -12,6 +12,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using static System.Net.WebRequestMethods;
 
 namespace Quark.Windows
 {
@@ -21,6 +22,7 @@ namespace Quark.Windows
         private string txtDecor = "Quark"; // Text decoration for the window right side
         private string urlNeedHelp = "https://github.com/KaanGokkaya"; // URL for the "You need help?" button
         private string urlCreateAcc = "https://github.com/KaanGokkaya"; // URL for the "Create an Account" button
+        private string urlForgotPassword = "https://github.com/KaanGokkaya"; // URL for the "Forgot Password" button
 
         public accountWindow()
         {
@@ -40,36 +42,133 @@ namespace Quark.Windows
             Topmost = false; // Set the window to not be always on top. This is done to allow the window to be moved and resized normally after it has been loaded.
         }
 
+        //CheckBox Events
+
+        private void btnCheckBoxClicked(object sender, RoutedEventArgs e)
+        {
+            if(borderCheckBox.Background == Brushes.Transparent) // If the checkbox is not checked, change the background color to a selected color
+            {
+                borderCheckBox.Background = new SolidColorBrush(Color.FromRgb(240, 240, 240)); // Change the background color of the checkbox to a selected color
+            }
+            else
+            {
+                borderCheckBox.Background = Brushes.Transparent; // If the checkbox is checked, change the background color to transparent
+            }
+        }
+
         //TextBox Events
 
         private void txtBoxEmailGotFocus(object sender, RoutedEventArgs e)
         {
-
+            if(txtBoxEmail.Text == "Email")
+            {
+                txtBoxEmail.Text = ""; // If the email textbox is focused and the text is "Email", clear the textbox
+                txtBoxEmail.Foreground = new SolidColorBrush(Color.FromRgb(220, 220, 220)); // Change the text color to selected color when the textbox is focused
+            }
         }
 
         private void txtBoxEmailLostFocus(object sender, RoutedEventArgs e)
         {
-
+            if (txtBoxEmail.Text == "")
+            {
+                txtBoxEmail.Foreground = new SolidColorBrush(Color.FromRgb(73, 73, 73)); // Change the text color to selected color when the textbox is empty
+                txtBoxEmail.Text = "Email"; // If the email textbox is empty, set the placeholder text to "Email"
+            }
         }
 
         private void txtBoxPasswordGotFocus(object sender, RoutedEventArgs e)
         {
+            if(txtBoxPassword.Text == "Password")
+            {
+                txtBoxPassword.Text = ""; // If the password textbox is focused and the text is "Password", clear the textbox
+                txtBoxPassword.Foreground = new SolidColorBrush(Color.FromRgb(220, 220, 220)); // Change the text color to selected color when the textbox is focused
+            }
         }
 
         private void txtBoxPasswordLostFocus(object sender, RoutedEventArgs e)
         {
+            if(txtBoxPassword.Text == "")
+            {
+                txtBoxPassword.Foreground = new SolidColorBrush(Color.FromRgb(73, 73, 73)); // Change the text color to selected color when the textbox is empty
+                txtBoxPassword.Text = "Password"; // If the password textbox is empty, set the placeholder text to "Password"
+            }
         }
 
         //Help Events
 
+        private void btnNeedHelpMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            borderNeedHelp.Background = new SolidColorBrush(Color.FromRgb(240, 240, 240)); // Change the background color of the "You need help?" button to a lighter color when the mouse button is pressed
+        }
+
+        private void btnNeedHelpMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            borderNeedHelp.Background = new SolidColorBrush(Color.FromRgb(220, 220, 220)); // Change the background color of the "You need help?" button to a darker color when the mouse button is released
+        }
+
+        private void btnNeedHelpMouseLeave(object sender, MouseEventArgs e)
+        {
+            borderNeedHelp.Background = new SolidColorBrush(Color.FromRgb(200, 200, 200)); // Change the background color of the "You need help?" button to a darker color when the mouse leaves the button
+        }
+
+        private void btnNeedHelpMouseEnter(object sender, MouseEventArgs e)
+        {
+            borderNeedHelp.Background = new SolidColorBrush(Color.FromRgb(220, 220, 220)); // Change the background color of the "You need help?" button to a lighter color when the mouse enters the button
+        }
+
+        private void btnCreateAccMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            borderCreateAccount.Background = new SolidColorBrush(Color.FromRgb(240, 240, 240)); // Change the background color of the "Create an Account" button to a lighter color when the mouse button is pressed
+        }
+
+        private void btnCreateAccMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            borderCreateAccount.Background = new SolidColorBrush(Color.FromRgb(220, 220, 220)); // Change the background color of the "Create an Account" button to a darker color when the mouse button is released
+        }
+
+        private void btnCreateAccMouseLeave(object sender, MouseEventArgs e)
+        {
+            borderCreateAccount.Background = new SolidColorBrush(Color.FromRgb(200, 200, 200)); // Change the background color of the "Create an Account" button to a darker color when the mouse leaves the button
+        }
+
+        private void btnCreateAccMouseEnter(object sender, MouseEventArgs e)
+        {
+            borderCreateAccount.Background = new SolidColorBrush(Color.FromRgb(220, 220, 220)); // Change the background color of the "Create an Account" button to a lighter color when the mouse enters the button
+        }
+
+        private void btnFrgtPasswordMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            borderForgotPassword.Background = new SolidColorBrush(Color.FromRgb(120, 120, 120)); // Change the background color of the "Forgot Password" button to a lighter color when the mouse button is pressed
+        }
+
+        private void btnFrgtPasswordMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            borderForgotPassword.Background = new SolidColorBrush(Color.FromRgb(100, 100, 100)); // Change the background color of the "Forgot Password" button to a darker color when the mouse button is released
+        }
+
+        private void btnFrgtPasswordMouseLeave(object sender, MouseEventArgs e)
+        {
+            borderForgotPassword.Background = new SolidColorBrush(Color.FromRgb(80, 80, 80)); // Change the background color of the "Forgot Password" button to a darker color when the mouse leaves the button
+        }
+
+        private void btnFrgtPasswordMouseEnter(object sender, MouseEventArgs e)
+        {
+            borderForgotPassword.Background = new SolidColorBrush(Color.FromRgb(100, 100, 100)); // Change the background color of the "Forgot Password" button to a lighter color when the mouse enters the button
+        }
+
+        private void btnForgotPasswordClicked(object sender, RoutedEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo(urlForgotPassword) { UseShellExecute = true }); // Open the URL for the "Forgot Password" button in the default web browser
+        }
+
         private void btnNeedHelpClicked(object sender, RoutedEventArgs e)
         {
-            Process.Start(new ProcessStartInfo(urlNeedHelp) { UseShellExecute = true });    
+            Process.Start(new ProcessStartInfo(urlNeedHelp) { UseShellExecute = true }); // Open the URL for the "You need help?" button in the default web browser
         }
 
         private void btnCreateAccClicked(object sender, RoutedEventArgs e)
         {
-            Process.Start(new ProcessStartInfo(urlCreateAcc) { UseShellExecute = true });
+            Process.Start(new ProcessStartInfo(urlCreateAcc) { UseShellExecute = true }); // Open the URL for the "Create an Account" button in the default web browser
         }
 
         //Top Bar Events

@@ -137,6 +137,10 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Resources\Buttons\btnCheckBox.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Resources\Buttons\btnLinkLabel.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -163,12 +167,12 @@
     </Page>
   </ItemGroup>
   <ItemGroup>
-    <Resource Include="Assets\Account\passwordHidden.svg" />
-    <Resource Include="Assets\Account\passwordHiddenC.svg" />
-    <Resource Include="Assets\Account\passwordHiddenH.svg" />
-    <Resource Include="Assets\Account\passwordOpen.svg" />
-    <Resource Include="Assets\Account\passwordOpenC.svg" />
-    <Resource Include="Assets\Account\passwordOpenH.svg" />
+    <Resource Include="Assets\password\passwordHidden.svg" />
+    <Resource Include="Assets\password\passwordHiddenC.svg" />
+    <Resource Include="Assets\password\passwordHiddenH.svg" />
+    <Resource Include="Assets\password\passwordOpen.svg" />
+    <Resource Include="Assets\password\passwordOpenC.svg" />
+    <Resource Include="Assets\password\passwordOpenH.svg" />
     <Resource Include="Assets\Logos\logoGitHub.svg" />
     <Resource Include="Assets\Logos\logoGoogle.svg" />
   </ItemGroup>
