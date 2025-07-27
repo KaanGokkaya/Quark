@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.Runtime.Serialization.Formatters;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows;
@@ -18,11 +19,13 @@ namespace Quark.Windows
 {
     public partial class accountWindow : Window
     {
-
+        private int clickCount = 0; // Click count for the password visibility button
         private string txtDecor = "Quark"; // Text decoration for the window right side
         private string urlNeedHelp = "https://github.com/KaanGokkaya"; // URL for the "You need help?" button
         private string urlCreateAcc = "https://github.com/KaanGokkaya"; // URL for the "Create an Account" button
         private string urlForgotPassword = "https://github.com/KaanGokkaya"; // URL for the "Forgot Password" button
+        private string urlGitHubAcc = "https://github.com/KaanGokkaya"; // URL for the GitHub account button
+        private string urlGoogleAcc = "https://github.com/KaanGokkaya"; // URL for the Google account button
 
         public accountWindow()
         {
@@ -40,6 +43,90 @@ namespace Quark.Windows
         private void wLoaded(object sender, RoutedEventArgs e)
         {
             Topmost = false; // Set the window to not be always on top. This is done to allow the window to be moved and resized normally after it has been loaded.
+        }
+
+        //Button Events
+
+        private async void btnSignInClicked(object sender, RoutedEventArgs e)
+        {
+            await Task.Delay(550);
+            this.Close(); // Close the account window after a delay of 550 milliseconds when the "Sign In" button is clicked
+        }
+
+        private void btnLogInWithGoogleClicked(object sender, RoutedEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo(urlGoogleAcc) { UseShellExecute = true }); // Open the URL for the Google account button in the default web browser
+        }
+
+        private void btnLogInWithGitHubClicked(object sender, RoutedEventArgs e)
+        {
+            Process.Start(new ProcessStartInfo(urlGitHubAcc) { UseShellExecute = true }); // Open the URL for the GitHub account button in the default web browser
+        }
+
+        private void btnPasswordVisibleClicked(object sender, RoutedEventArgs e)
+        {
+
+            clickCount++; // Increment the click count when the password visibility button is clicked
+
+            //Change Buton Icon
+            if (clickCount%2 == 0)
+            {
+                svgPasswordVisible.Source = new Uri("/Assets/password/passwordHiddenH.svg", UriKind.Relative); // Change the password visibility button to the active state
+            }
+            else
+            {
+                svgPasswordVisible.Source = new Uri("/Assets/password/passwordVisibleH.svg", UriKind.Relative); // Change the password visibility button to the normal state
+            }
+        }
+
+        //Vsible Button Click & Hover Events
+
+        private void btnPasswordVisibleMouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (clickCount % 2 == 0) // If the clickCount is odd, it means the password visibility button is in the active state
+            {
+                svgPasswordVisible.Source = new Uri("/Assets/password/passwordHiddenC.svg", UriKind.Relative); // Change the password visibility button to the active state
+            }
+            else
+            {
+                svgPasswordVisible.Source = new Uri("/Assets/password/passwordVisibleC.svg", UriKind.Relative); // Change the password visibility button to the normal state
+            }
+        }
+
+        private void btnPasswordVisibleMouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (clickCount % 2 == 0)
+            {
+                svgPasswordVisible.Source = new Uri("/Assets/password/passwordHiddenH.svg", UriKind.Relative); // Change the password visibility button to the active state
+            }
+            else
+            {
+                svgPasswordVisible.Source = new Uri("/Assets/password/passwordVisibleH.svg", UriKind.Relative); // Change the password visibility button to the normal state
+            }
+        }
+
+        private void btnPasswordVisibleMouseLeave(object sender, MouseEventArgs e)
+        {
+            if (clickCount % 2 == 0)
+            {
+                svgPasswordVisible.Source = new Uri("/Assets/password/passwordHidden.svg", UriKind.Relative); // Change the password visibility button to the active state
+            }
+            else
+            {
+                svgPasswordVisible.Source = new Uri("/Assets/password/passwordVisible.svg", UriKind.Relative); // Change the password visibility button to the normal state
+            }
+        }
+
+        private void btnPasswordVisibleMouseEnter(object sender, MouseEventArgs e)
+        {
+            if (clickCount % 2 == 0)
+            {
+                svgPasswordVisible.Source = new Uri("/Assets/password/passwordHiddenH.svg", UriKind.Relative); // Change the password visibility button to the active state
+            }
+            else
+            {
+                svgPasswordVisible.Source = new Uri("/Assets/password/passwordVisibleH.svg", UriKind.Relative); // Change the password visibility button to the normal state
+            }
         }
 
         //CheckBox Events
@@ -226,5 +313,6 @@ namespace Quark.Windows
             this.Close(); // Close the window
         }
 
+        //Private Functions
     }
 }

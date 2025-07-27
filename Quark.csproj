@@ -145,6 +145,14 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Resources\Buttons\btnLogInWith.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Resources\Buttons\btnSignIn.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Resources\Buttons\btnTopBar.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
@@ -170,9 +178,9 @@
     <Resource Include="Assets\password\passwordHidden.svg" />
     <Resource Include="Assets\password\passwordHiddenC.svg" />
     <Resource Include="Assets\password\passwordHiddenH.svg" />
-    <Resource Include="Assets\password\passwordOpen.svg" />
-    <Resource Include="Assets\password\passwordOpenC.svg" />
-    <Resource Include="Assets\password\passwordOpenH.svg" />
+    <Resource Include="Assets\password\passwordVisible.svg" />
+    <Resource Include="Assets\password\passwordVisibleC.svg" />
+    <Resource Include="Assets\password\passwordVisibleH.svg" />
     <Resource Include="Assets\Logos\logoGitHub.svg" />
     <Resource Include="Assets\Logos\logoGoogle.svg" />
   </ItemGroup>

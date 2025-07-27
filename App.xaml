@@ -11,11 +11,13 @@
             <ResourceDictionary.MergedDictionaries>
                 
                 <!--Buttons-->
-                <ResourceDictionary Source="/Resources/Buttons/btnTopBar.xaml"/>
-                <ResourceDictionary Source="/Resources/Buttons/btnCheckBox.xaml"/>
-                <ResourceDictionary Source="/Resources/Buttons/btnLinkLabel.xaml"/>
                 <ResourceDictionary Source="/Resources/Buttons/btnAccPasswordCanSee.xaml"/>
-
+                <ResourceDictionary Source="/Resources/Buttons/btnLinkLabel.xaml"/>
+                <ResourceDictionary Source="/Resources/Buttons/btnLogInWith.xaml"/>
+                <ResourceDictionary Source="/Resources/Buttons/btnCheckBox.xaml"/>
+                <ResourceDictionary Source="/Resources/Buttons/btnTopBar.xaml"/>
+                <ResourceDictionary Source="/Resources/Buttons/btnSignIn.xaml"/>
+                
                 <!--Progress Bars-->
                 <ResourceDictionary Source="/Resources/ProgressBars/progressBarLoading.xaml"/>
                 

@@ -76,7 +76,7 @@
                 <Grid.RowDefinitions>
                     <RowDefinition Height="56"/>
                     <RowDefinition Height="*"/>
-                    <RowDefinition Height="350"/>
+                    <RowDefinition Height="387"/>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="70"/>
                 </Grid.RowDefinitions>
@@ -147,10 +147,16 @@
                                 x:Name="txtBoxPassword"
                                 Text="Password"
                                 Width="310"/>
-                            <Button
-                                Style="{DynamicResource btnAccPasswordCanSee}">
+                            <Button  
+                                PreviewMouseLeftButtonDown="btnPasswordVisibleMouseLeftButtonDown"
+                                PreviewMouseLeftButtonUp="btnPasswordVisibleMouseLeftButtonUp"
+                                Style="{DynamicResource btnAccPasswordCanSee}"
+                                MouseLeave="btnPasswordVisibleMouseLeave"
+                                MouseEnter="btnPasswordVisibleMouseEnter"
+                                Click="btnPasswordVisibleClicked">
                                 <svg:SvgViewbox
                                     Source="\Assets\password\passwordHidden.svg"
+                                    x:Name="svgPasswordVisible"
                                     Stretch="Uniform"
                                     Height="12"
                                     Width="18"/>
@@ -164,6 +170,7 @@
                             Style="{DynamicResource btnCheckBox}"
                             Click="btnCheckBoxClicked"
                             Margin="5,0,0,0"
+                            Cursor="Hand"
                             Height="16"
                             Width="16">
                             <Border
@@ -199,16 +206,55 @@
                                 Height="1"/>
                         </StackPanel>
                     </StackPanel>
-                    <Button
-                        Margin="0,20,0,0"/>
+                    <Button 
+                        Style="{DynamicResource btnSignIn}"
+                        Click="btnSignInClicked"
+                        Margin="0,20,0,15"/>
                     <Border
                         HorizontalAlignment="Center"
                         Background="#C84141"
                         CornerRadius="1"
                         Width="350"
                         Height="2"/>
-                    <Button/>
-                    <Button/>
+                    <Button 
+                        Style="{DynamicResource btnLogInWith}"
+                        Click="btnLogInWithGoogleClicked"
+                        Margin="0,15,0,15">
+                        <StackPanel
+                            Orientation="Horizontal">
+                            <svg:SvgViewbox
+                                Source="\Assets\Logos\logoGoogle.svg"
+                                Stretch="Uniform"
+                                Height="25"
+                                Width="25"/>
+                            <Label
+                                Content="Log in with Google"
+                                Foreground="#F0F0F0"
+                                FontFamily="Oxygen"
+                                FontWeight="Bold"
+                                Margin="8,0,0,0"
+                                FontSize="14"/>
+                        </StackPanel>
+                    </Button>
+                    <Button
+                        Style="{DynamicResource btnLogInWith}"
+                        Click="btnLogInWithGitHubClicked">
+                        <StackPanel
+                            Orientation="Horizontal">
+                            <svg:SvgViewbox
+                                Source="\Assets\Logos\logoGitHub.svg"
+                                Stretch="Uniform"
+                                Height="25"
+                                Width="25"/>
+                            <Label
+                                Content="Log in with GitHub"
+                                Foreground="#F0F0F0"
+                                FontFamily="Oxygen"
+                                FontWeight="Bold"
+                                Margin="8,0,0,0"
+                                FontSize="14"/>
+                        </StackPanel>
+                    </Button>
                 </StackPanel>
                 <!--#endregion-->
                 
